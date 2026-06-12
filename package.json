@@ -9,7 +9,7 @@
     "serve": "browser-sync start --config bs-config.json"
   },
   "devDependencies": {
-    "typescript": "^5.4.5",
-    "browser-sync": "^3.0.2"
+    "typescript": "5.4.5",
+    "browser-sync": "3.0.2"
   }
 }

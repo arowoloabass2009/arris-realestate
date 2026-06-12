@@ -218,7 +218,7 @@ document.querySelectorAll('.role-card').forEach(card => {
 
 document.addEventListener('DOMContentLoaded', async () => {
   try {
-    if (await SupabaseAuth.isLoggedIn()) window.location.href = 'dashboard.html';
+    if (await SupabaseAuth.isLoggedIn()) window.location.href = '/dashboard';
   } catch (e) {}
 
   const form = document.getElementById('signupForm');
@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const selectedRole = document.querySelector('.role-card.selected input')?.value || 'investor';
     const fd  = new FormData(form);
     const btn = document.getElementById('signupBtn');
-    btn.textContent = 'Creating Account…';
+    btn.textContent = 'Creating Account\u2026';
     btn.classList.add('btn-loading');
     btn.disabled = true;
 
@@ -248,12 +248,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         role:      selectedRole,
         country:   fd.get('country')
       });
-      window._toast.show('Account created! Redirecting to complete your KYC…', 'success');
-      setTimeout(() => { window.location.href = 'kyc1.html'; }, 1800);
+      window._toast.show('Account created! Redirecting to complete your KYC\u2026', 'success');
+      setTimeout(() => { window.location.href = '/kyc1'; }, 1800);
     } catch (err) {
       errorMsg.textContent = err.message || 'Registration failed. Please try again.';
       errorDiv.style.display = 'flex';
-      btn.textContent = 'Create Account →';
+      btn.textContent = 'Create Account \u2192';
       btn.classList.remove('btn-loading');
       btn.disabled = false;
     }

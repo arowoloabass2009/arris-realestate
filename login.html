@@ -190,7 +190,7 @@ async function sendReset() {
   if (!email) { window._toast.show('Please enter your email address.', 'error'); return; }
   try {
     const { error } = await _sb.auth.resetPasswordForEmail(email,
-      { redirectTo: window.location.origin + '/login.html' });
+      { redirectTo: window.location.origin + '/login' });
     if (error) throw error;
     window._toast.show('Password reset link sent to ' + email, 'success');
     closeForgotPw();
@@ -201,7 +201,7 @@ async function sendReset() {
 
 document.addEventListener('DOMContentLoaded', async () => {
   try {
-    if (await SupabaseAuth.isLoggedIn()) window.location.href = 'dashboard.html';
+    if (await SupabaseAuth.isLoggedIn()) window.location.href = '/dashboard';
   } catch (e) {}
 
   const form = document.getElementById('loginForm');
@@ -216,18 +216,18 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const fd  = new FormData(form);
     const btn = document.getElementById('loginBtn');
-    btn.textContent = 'Signing In…';
+    btn.textContent = 'Signing In\u2026';
     btn.classList.add('btn-loading');
     btn.disabled = true;
 
     try {
       await SupabaseAuth.signIn(fd.get('email'), fd.get('password'));
-      window._toast.show('Welcome back. Redirecting to your portal…', 'success');
-      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
+      window._toast.show('Welcome back. Redirecting to your portal\u2026', 'success');
+      setTimeout(() => { window.location.href = '/dashboard'; }, 1200);
     } catch (err) {
       errorMsg.textContent = err.message || 'Invalid email or password.';
       errorDiv.style.display = 'flex';
-      btn.textContent = 'Sign In →';
+      btn.textContent = 'Sign In \u2192';
       btn.classList.remove('btn-loading');
       btn.disabled = false;
     }

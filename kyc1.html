@@ -206,8 +206,8 @@ document.addEventListener('DOMContentLoaded', () => {
         phone: fd.get('phone'), residential_address: fd.get('address'),
         id_type: fd.get('idType'), id_number: fd.get('idNumber')
       });
-      window._toast.show('Identity saved! Continuing to financial profile…', 'success');
-      setTimeout(() => { window.location.href = 'kyc2.html'; }, 1200);
+      window._toast.show('Identity saved! Continuing to financial profile\u2026', 'success');
+      setTimeout(() => { window.location.href = '/kyc2'; }, 1200);
     } catch (err) {
       window._toast.show(err.message || 'Could not save. Please try again.', 'error');
       btn.textContent = 'Continue to Financial Profile →'; btn.disabled = false;
