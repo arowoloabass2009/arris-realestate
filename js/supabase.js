@@ -5,14 +5,14 @@
 // ============================================================
 'use strict';
 
-const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
-const SUPABASE_KEY = 'YOUR_ANON_KEY';
+const SUPABASE_URL = 'https://qydvotkwjgmpitbtfhfd.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5ZHZvdGt3amdtcGl0YnRmaGZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyNDU2ODksImV4cCI6MjA5NjgyMTY4OX0.zizRrwwtwd1KE8Y7P4kTeAixd-mi0e9LqZ_2vbAy75o';
 
 const _sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: {
     persistSession:    true,
     autoRefreshToken:  true,
-    storageKey:        'arris_realestate_auth'
+    storageKey:        'arris_realestate_qydvotkw_auth'
   }
 });
 

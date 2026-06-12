@@ -37,8 +37,10 @@ status = 'active' AND deposit_verified = FALSE AND expires_at < NOW()
 ```
 
 ## Supabase Setup
-1. Create a new Supabase project
-2. Run migrations 001 → 003 in the SQL editor
-3. Update `js/supabase.js` with your project URL and anon key
-4. Create the `kyc-documents` storage bucket (private)
-5. Deploy to Vercel: `vercel deploy`
+**Project URL:** `https://qydvotkwjgmpitbtfhfd.supabase.co`
+**Anon Key:** stored in `js/supabase.js`
+
+1. Open the [Supabase SQL Editor](https://supabase.com/dashboard/project/qydvotkwjgmpitbtfhfd/sql/new)
+2. Run migrations 001 → 003 in order
+3. Create the `kyc-documents` storage bucket (private) in [Storage](https://supabase.com/dashboard/project/qydvotkwjgmpitbtfhfd/storage/buckets)
+4. Deploy to Vercel: `vercel deploy`
