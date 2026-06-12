@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Register — Arris Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+</head>
+<body>
+<div class="auth-root">
+
+  <!-- ══ Left Visual Panel ═════════════════════════════════ -->
+  <div class="auth-visual">
+    <div class="prop-symbols" aria-hidden="true">
+      <span class="prop-sym" style="--sz:5rem;top:8%;left:6%;--dur:8s;--del:0s;">⌂</span>
+      <span class="prop-sym" style="--sz:3.5rem;top:24%;right:10%;--dur:6s;--del:1.3s;">🏛</span>
+      <span class="prop-sym" style="--sz:3rem;top:50%;left:12%;--dur:9s;--del:.6s;">🌴</span>
+      <span class="prop-sym" style="--sz:2.5rem;top:68%;right:18%;--dur:7s;--del:2.1s;">🌉</span>
+      <span class="prop-sym" style="--sz:2rem;bottom:14%;left:24%;--dur:5s;--del:1s;">🗽</span>
+    </div>
+
+    <div class="auth-visual-brand">
+      <a href="index.html">
+        <div class="auth-visual-logo">⌂</div>
+        <div>
+          <div class="auth-visual-name">Arris <span>Real Estate</span><small>Global Luxury Portfolio</small></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="auth-visual-content">
+      <div class="auth-visual-badge">✦ Join 8,400+ Investors</div>
+      <h1 class="auth-visual-title">
+        Begin Your<br/>
+        <span>Global Property</span><br/>
+        Journey
+      </h1>
+      <p class="auth-visual-desc">Register in minutes. Access 3,200+ luxury properties across 28 countries, with live pricing in your local currency and instant asset-locking technology.</p>
+
+      <div class="auth-stats-grid">
+        <div class="auth-stat-box">
+          <div class="auth-stat-box-num" style="color:var(--gold);">3,200+</div>
+          <div class="auth-stat-box-label">Properties</div>
+        </div>
+        <div class="auth-stat-box">
+          <div class="auth-stat-box-num" style="color:var(--gold-bright);">15 min</div>
+          <div class="auth-stat-box-label">Lock Window</div>
+        </div>
+        <div class="auth-stat-box">
+          <div class="auth-stat-box-num" style="color:var(--gold);">12</div>
+          <div class="auth-stat-box-label">Currencies</div>
+        </div>
+        <div class="auth-stat-box">
+          <div class="auth-stat-box-num" style="color:var(--gold-bright);">Free</div>
+          <div class="auth-stat-box-label">Registration</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-bottom-strip">
+      <span style="font-size:1.1rem;">🛡</span>
+      <span>Your data is encrypted. We never share with third parties.</span>
+    </div>
+  </div>
+
+  <!-- ══ Right Form Panel ═══════════════════════════════════ -->
+  <div class="auth-form-panel">
+    <div class="auth-form-box">
+      <div class="auth-form-header">
+        <span class="badge badge-gold mb-12">✦ Free Registration</span>
+        <h2>Create Your Investor Account</h2>
+        <p>Join the global platform for luxury real estate acquisition. No fees to register.</p>
+      </div>
+
+      <!-- Role selection -->
+      <div style="margin-bottom:24px;">
+        <div style="font-size:.75rem;font-weight:800;color:var(--text-muted);
+          text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;">I am registering as</div>
+        <div class="role-cards">
+          <label class="role-card selected" id="role-investor">
+            <input type="radio" name="role" value="investor" checked/>
+            <div class="role-card-icon">💼</div>
+            <div class="role-card-label">Investor</div>
+            <div class="role-card-sub">Buy property</div>
+          </label>
+          <label class="role-card" id="role-agent">
+            <input type="radio" name="role" value="agent"/>
+            <div class="role-card-icon">🏠</div>
+            <div class="role-card-label">Agent</div>
+            <div class="role-card-sub">List & sell</div>
+          </label>
+          <label class="role-card" id="role-developer">
+            <input type="radio" name="role" value="developer"/>
+            <div class="role-card-icon">🏗</div>
+            <div class="role-card-label">Developer</div>
+            <div class="role-card-sub">Build & list</div>
+          </label>
+        </div>
+      </div>
+
+      <div class="alert alert-danger" id="signupError" style="display:none;">
+        <span>⚠</span><span id="signupErrorMsg">Registration failed. Please try again.</span>
+      </div>
+
+      <form id="signupForm">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">First Name <span class="req">*</span></label>
+            <input type="text" name="firstName" class="form-control" placeholder="Adaeze"
+              data-validate="required" data-label="First Name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name <span class="req">*</span></label>
+            <input type="text" name="lastName" class="form-control" placeholder="Okonkwo"
+              data-validate="required" data-label="Last Name"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address <span class="req">*</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">✉</span>
+            <input type="email" name="email" class="form-control"
+              placeholder="you@email.com"
+              data-validate="required|email" data-label="Email" autocomplete="email"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <div class="input-wrap">
+            <span class="input-icon">📞</span>
+            <input type="tel" name="phone" class="form-control"
+              placeholder="+234 80 0000 0000" autocomplete="tel"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Country of Residence</label>
+          <select name="country" class="form-control form-select">
+            <option value="">Select country…</option>
+            <option value="NG">🇳🇬 Nigeria</option>
+            <option value="GB">🇬🇧 United Kingdom</option>
+            <option value="AE">🇦🇪 United Arab Emirates</option>
+            <option value="US">🇺🇸 United States</option>
+            <option value="FR">🇫🇷 France</option>
+            <option value="MC">🇲🇨 Monaco</option>
+            <option value="SG">🇸🇬 Singapore</option>
+            <option value="ZA">🇿🇦 South Africa</option>
+            <option value="GH">🇬🇭 Ghana</option>
+            <option value="DE">🇩🇪 Germany</option>
+            <option value="OTHER">🌍 Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" style="display:flex;align-items:center;justify-content:space-between;">
+            <span>Password <span class="req">*</span></span>
+          </label>
+          <div class="input-wrap" style="position:relative;">
+            <span class="input-icon">🔑</span>
+            <input type="password" name="password" id="password" class="form-control"
+              placeholder="Minimum 8 characters"
+              data-validate="required|min8" data-label="Password" autocomplete="new-password"/>
+            <button type="button" data-toggle-pw="password"
+              style="position:absolute;right:14px;top:50%;transform:translateY(-50%);
+                background:none;border:none;cursor:pointer;font-size:1rem;">👁</button>
+          </div>
+          <div class="pw-strength">
+            <div class="pw-strength-segs">
+              <div class="pw-strength-seg"></div>
+              <div class="pw-strength-seg"></div>
+              <div class="pw-strength-seg"></div>
+              <div class="pw-strength-seg"></div>
+              <div class="pw-strength-seg"></div>
+            </div>
+            <div class="pw-strength-label" style="color:var(--text-muted);">Enter a password</div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:28px;">
+          <label class="check-label">
+            <input type="checkbox" name="terms" id="terms" data-validate="required" data-label="Terms"/>
+            <span>I agree to the <a href="#" style="color:var(--gold-deep);font-weight:700;">Terms of Use</a>
+              and <a href="security.html" style="color:var(--gold-deep);font-weight:700;">Privacy Policy</a></span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-gold w-full btn-lg" id="signupBtn">
+          Create Account →
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Sign In →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+// Role card selection
+document.querySelectorAll('.role-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+  });
+});
+
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    if (await SupabaseAuth.isLoggedIn()) window.location.href = 'dashboard.html';
+  } catch (e) {}
+
+  const form = document.getElementById('signupForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errorDiv = document.getElementById('signupError');
+    const errorMsg = document.getElementById('signupErrorMsg');
+    errorDiv.style.display = 'none';
+
+    const result = FormValidator.validate(form);
+    if (!result.isValid) { FormValidator.showErrors(form, result.errors); return; }
+
+    const selectedRole = document.querySelector('.role-card.selected input')?.value || 'investor';
+    const fd  = new FormData(form);
+    const btn = document.getElementById('signupBtn');
+    btn.textContent = 'Creating Account…';
+    btn.classList.add('btn-loading');
+    btn.disabled = true;
+
+    try {
+      await SupabaseAuth.signUp({
+        firstName: fd.get('firstName'),
+        lastName:  fd.get('lastName'),
+        email:     fd.get('email'),
+        password:  fd.get('password'),
+        phone:     fd.get('phone'),
+        role:      selectedRole,
+        country:   fd.get('country')
+      });
+      window._toast.show('Account created! Redirecting to complete your KYC…', 'success');
+      setTimeout(() => { window.location.href = 'kyc1.html'; }, 1800);
+    } catch (err) {
+      errorMsg.textContent = err.message || 'Registration failed. Please try again.';
+      errorDiv.style.display = 'flex';
+      btn.textContent = 'Create Account →';
+      btn.classList.remove('btn-loading');
+      btn.disabled = false;
+    }
+  });
+});
+</script>
+</body>
+</html>

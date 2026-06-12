@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Sign In — Arris Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+</head>
+<body>
+<div class="auth-root">
+
+  <!-- ══ Left Visual Panel ═════════════════════════════════ -->
+  <div class="auth-visual">
+    <div class="prop-symbols" aria-hidden="true">
+      <span class="prop-sym" style="--sz:5rem;top:10%;left:8%;--dur:8s;--del:0s;">⌂</span>
+      <span class="prop-sym" style="--sz:3rem;top:28%;right:12%;--dur:6s;--del:1s;">🏛</span>
+      <span class="prop-sym" style="--sz:3.5rem;top:55%;left:10%;--dur:9s;--del:.5s;">🏙</span>
+      <span class="prop-sym" style="--sz:2.5rem;top:72%;right:16%;--dur:7s;--del:2s;">🌴</span>
+      <span class="prop-sym" style="--sz:2rem;bottom:16%;left:22%;--dur:6s;--del:1.5s;">🗼</span>
+    </div>
+
+    <div class="auth-visual-brand">
+      <a href="index.html">
+        <div class="auth-visual-logo">⌂</div>
+        <div>
+          <div class="auth-visual-name">Arris <span>Real Estate</span><small>Global Luxury Portfolio</small></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="auth-visual-content">
+      <div class="auth-visual-badge">🔐 Secure Investor Portal</div>
+      <h1 class="auth-visual-title">
+        Welcome Back,<br/>
+        <span>Global</span><br/>
+        Investor
+      </h1>
+      <p class="auth-visual-desc">Your portfolio, active locks, live currency pricing, and acquisition pipeline are waiting. Sign in to continue building your international property empire.</p>
+
+      <div class="auth-stats-grid">
+        <div class="auth-stat-box">
+          <div class="auth-stat-box-num" style="color:var(--gold);">3,200+</div>
+          <div class="auth-stat-box-label">Live Listings</div>
+        </div>
+        <div class="auth-stat-box">
+          <div class="auth-stat-box-num" style="color:var(--gold-bright);">28</div>
+          <div class="auth-stat-box-label">Countries</div>
+        </div>
+        <div class="auth-stat-box">
+          <div class="auth-stat-box-num" style="color:var(--gold);">12</div>
+          <div class="auth-stat-box-label">Currencies</div>
+        </div>
+        <div class="auth-stat-box">
+          <div class="auth-stat-box-num" style="color:var(--gold-bright);">$2.4B</div>
+          <div class="auth-stat-box-label">Portfolio</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-bottom-strip">
+      <span style="font-size:1.1rem;">🏛</span>
+      <span>ISO 27001 · GDPR · NDPR · FATF Compliant · 256-bit TLS Encrypted</span>
+    </div>
+  </div>
+
+  <!-- ══ Right Form Panel ═══════════════════════════════════ -->
+  <div class="auth-form-panel">
+    <div class="auth-form-box">
+      <div class="auth-form-header">
+        <span class="badge badge-gold mb-12">🔐 Secure Sign In</span>
+        <h2>Sign In to Your Account</h2>
+        <p>Access your investor portal, active property locks, and live portfolio dashboard.</p>
+      </div>
+
+      <div class="alert alert-danger" id="loginError" style="display:none;">
+        <span>⚠</span><span id="loginErrorMsg">Invalid email or password.</span>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Email Address <span class="req">*</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">✉</span>
+            <input type="email" name="email" class="form-control"
+              placeholder="your@email.com"
+              data-validate="required|email" data-label="Email" autocomplete="email"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" style="display:flex;align-items:center;justify-content:space-between;">
+            <span>Password <span class="req">*</span></span>
+            <a href="#" style="font-size:.78rem;color:var(--gold-deep);font-weight:700;"
+               onclick="showForgotPw(event)">Forgot password?</a>
+          </label>
+          <div class="input-wrap" style="position:relative;">
+            <span class="input-icon">🔑</span>
+            <input type="password" name="password" id="loginPassword" class="form-control"
+              placeholder="Your password"
+              data-validate="required" data-label="Password" autocomplete="current-password"/>
+            <button type="button" data-toggle-pw="loginPassword"
+              style="position:absolute;right:14px;top:50%;transform:translateY(-50%);
+                background:none;border:none;cursor:pointer;font-size:1rem;">👁</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:28px;">
+          <label class="check-label">
+            <input type="checkbox" id="rememberMe"/>
+            <span>Keep me signed in on this device</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-gold w-full btn-lg" id="loginBtn">
+          Sign In →
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>or sign in as</span></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+        <button class="social-btn" onclick="setDemo('investor')" style="flex-direction:column;padding:14px 8px;gap:6px;">
+          <span style="font-size:1.3rem;">💼</span>
+          <span style="font-size:.74rem;font-weight:700;">Investor</span>
+        </button>
+        <button class="social-btn" onclick="setDemo('agent')" style="flex-direction:column;padding:14px 8px;gap:6px;">
+          <span style="font-size:1.3rem;">🏠</span>
+          <span style="font-size:.74rem;font-weight:700;">Agent</span>
+        </button>
+        <button class="social-btn" onclick="setDemo('admin')" style="flex-direction:column;padding:14px 8px;gap:6px;">
+          <span style="font-size:1.3rem;">⚙</span>
+          <span style="font-size:.74rem;font-weight:700;">Admin</span>
+        </button>
+      </div>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="signup.html">Register as Investor →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Forgot Password Modal -->
+<div id="forgotPwModal" style="display:none;position:fixed;inset:0;background:rgba(7,17,31,.65);
+  z-index:2000;align-items:center;justify-content:center;">
+  <div style="padding:44px;border-radius:var(--radius-lg);max-width:440px;width:90%;
+    background:#fff;box-shadow:var(--shadow-xl);">
+    <h3 style="margin-bottom:10px;font-family:var(--font-display);">Reset Your Password</h3>
+    <p style="font-size:.9rem;color:var(--text-soft);margin-bottom:24px;">Enter your email and we'll send you a secure reset link.</p>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" id="resetEmail" class="form-control" placeholder="your@email.com"/>
+    </div>
+    <div style="display:flex;gap:12px;">
+      <button class="btn btn-outline" style="flex:1;" onclick="closeForgotPw()">Cancel</button>
+      <button class="btn btn-gold" style="flex:1;" onclick="sendReset()">Send Reset Link</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+function setDemo(role) {
+  const map = {
+    investor: 'investor@demo.arris.ng',
+    agent:    'agent@demo.arris.ng',
+    admin:    'admin@demo.arris.ng'
+  };
+  document.querySelector('[name="email"]').value    = map[role] || '';
+  document.querySelector('[name="password"]').value = 'Demo@Arris2026';
+  window._toast.show('Demo credentials filled — press Sign In.', 'info');
+}
+function showForgotPw(e) {
+  e.preventDefault();
+  document.getElementById('forgotPwModal').style.display = 'flex';
+}
+function closeForgotPw() {
+  document.getElementById('forgotPwModal').style.display = 'none';
+}
+async function sendReset() {
+  const email = document.getElementById('resetEmail').value.trim();
+  if (!email) { window._toast.show('Please enter your email address.', 'error'); return; }
+  try {
+    const { error } = await _sb.auth.resetPasswordForEmail(email,
+      { redirectTo: window.location.origin + '/login.html' });
+    if (error) throw error;
+    window._toast.show('Password reset link sent to ' + email, 'success');
+    closeForgotPw();
+  } catch (err) {
+    window._toast.show('Could not send reset email: ' + err.message, 'error');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    if (await SupabaseAuth.isLoggedIn()) window.location.href = 'dashboard.html';
+  } catch (e) {}
+
+  const form = document.getElementById('loginForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errorDiv = document.getElementById('loginError');
+    const errorMsg = document.getElementById('loginErrorMsg');
+    errorDiv.style.display = 'none';
+
+    const result = FormValidator.validate(form);
+    if (!result.isValid) { FormValidator.showErrors(form, result.errors); return; }
+
+    const fd  = new FormData(form);
+    const btn = document.getElementById('loginBtn');
+    btn.textContent = 'Signing In…';
+    btn.classList.add('btn-loading');
+    btn.disabled = true;
+
+    try {
+      await SupabaseAuth.signIn(fd.get('email'), fd.get('password'));
+      window._toast.show('Welcome back. Redirecting to your portal…', 'success');
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
+    } catch (err) {
+      errorMsg.textContent = err.message || 'Invalid email or password.';
+      errorDiv.style.display = 'flex';
+      btn.textContent = 'Sign In →';
+      btn.classList.remove('btn-loading');
+      btn.disabled = false;
+    }
+  });
+});
+</script>
+</body>
+</html>

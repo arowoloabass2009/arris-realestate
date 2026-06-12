@@ -1,0 +1,7 @@
+{
+  "server": { "baseDir": "./" },
+  "port": 3000,
+  "files": ["**/*.html", "css/*.css", "js/app.js"],
+  "open": true,
+  "notify": false
+}

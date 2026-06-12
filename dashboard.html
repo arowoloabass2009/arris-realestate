@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Investor Portal — Arris Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+</head>
+<body>
+<div class="dashboard-root">
+
+  <!-- ══════════ SIDEBAR ═══════════════════════════════════ -->
+  <aside class="dash-sidebar" id="sidebar">
+    <div class="dash-sidebar-brand">
+      <a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+        <div class="dash-brand-logo">⌂</div>
+        <div>
+          <div class="dash-brand-name">Arris <span>Real Estate</span></div>
+          <div class="dash-brand-sub">Investor Portal</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Live currency rates -->
+    <div class="dash-currency-strip">
+      <div class="dash-currency-label">⚡ Live Rates — 120s Cache</div>
+      <div class="dash-currency-pair">
+        <span class="dash-ccy-name">🇬🇧 GBP/USD</span>
+        <span class="dash-ccy-rate" id="sideGBP">0.7892</span>
+        <span class="dash-ccy-chg up" id="sideGBPChg">+0.12%</span>
+      </div>
+      <div class="dash-currency-pair">
+        <span class="dash-ccy-name">🇳🇬 USD/NGN</span>
+        <span class="dash-ccy-rate" id="sideNGN">1,502.4</span>
+        <span class="dash-ccy-chg dn" id="sideNGNChg">-0.08%</span>
+      </div>
+      <div class="dash-currency-pair">
+        <span class="dash-ccy-name">🇦🇪 AED/USD</span>
+        <span class="dash-ccy-rate" id="sideAED">3.6725</span>
+        <span class="dash-ccy-chg up" id="sideAEDChg">+0.02%</span>
+      </div>
+      <div class="dash-currency-pair">
+        <span class="dash-ccy-name">🇪🇺 EUR/USD</span>
+        <span class="dash-ccy-rate" id="sideEUR">0.9185</span>
+        <span class="dash-ccy-chg dn" id="sideEURChg">-0.05%</span>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="dash-nav">
+      <div class="dash-nav-section">
+        <div class="dash-nav-heading">Portfolio</div>
+        <div class="dash-nav-item active" onclick="showSection('overview')">
+          <span class="dash-nav-icon">📊</span> Overview
+        </div>
+        <div class="dash-nav-item" onclick="showSection('properties')">
+          <span class="dash-nav-icon">🏛</span> My Properties
+          <span class="dash-nav-badge">3</span>
+        </div>
+        <div class="dash-nav-item" onclick="showSection('locks')">
+          <span class="dash-nav-icon">🔒</span> Active Locks
+          <span class="dash-nav-badge">2</span>
+        </div>
+        <div class="dash-nav-item" onclick="showSection('watchlist')">
+          <span class="dash-nav-icon">🤍</span> Watchlist
+        </div>
+      </div>
+
+      <div class="dash-nav-section">
+        <div class="dash-nav-heading">Market</div>
+        <div class="dash-nav-item" onclick="showSection('browse')">
+          <span class="dash-nav-icon">🌍</span> Browse Listings
+        </div>
+        <div class="dash-nav-item" onclick="showSection('currency')">
+          <span class="dash-nav-icon">💱</span> Currency Rates
+        </div>
+        <div class="dash-nav-item" onclick="showSection('transactions')">
+          <span class="dash-nav-icon">📋</span> Transactions
+        </div>
+      </div>
+
+      <div class="dash-nav-section">
+        <div class="dash-nav-heading">Account</div>
+        <div class="dash-nav-item" onclick="showSection('kyc')">
+          <span class="dash-nav-icon">🛡</span> KYC Status
+        </div>
+        <div class="dash-nav-item" onclick="window.location.href='security.html'">
+          <span class="dash-nav-icon">🔐</span> Security
+        </div>
+        <div class="dash-nav-item" onclick="doSignOut()">
+          <span class="dash-nav-icon">↩</span> Sign Out
+        </div>
+      </div>
+    </nav>
+
+    <div class="dash-sidebar-user">
+      <div class="dash-user-card">
+        <div class="dash-user-avatar" id="userAvatar">A</div>
+        <div>
+          <div class="dash-user-name" id="userName">Loading…</div>
+          <div class="dash-user-role" id="userRole">Investor</div>
+        </div>
+        <div class="dash-user-actions">
+          <button class="dash-icon-btn" title="Settings">⚙</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══════════ MAIN CONTENT ════════════════════════════════ -->
+  <main class="dash-main">
+
+    <!-- Topbar -->
+    <div class="dash-topbar">
+      <div class="dash-topbar-left">
+        <h1 id="pageTitle">Portfolio Overview</h1>
+        <p id="pageSubtitle">Friday, 12 June 2026 · Live pricing active</p>
+      </div>
+      <div class="dash-topbar-right">
+        <div class="dash-search">
+          <span>🔍</span>
+          <input type="text" placeholder="Search properties, locations…" id="dashSearch"/>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="window.location.href='index.html#properties'">
+          + Browse Properties
+        </button>
+      </div>
+    </div>
+
+    <div class="dash-content" id="dashContent">
+
+      <!-- ══ OVERVIEW SECTION ══════════════════════════════ -->
+      <div id="section-overview">
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-val" id="kpiPortfolio">$0</div>
+                <div class="kpi-label">Portfolio Value (USD)</div>
+              </div>
+              <div class="kpi-icon gold">💰</div>
+            </div>
+            <div class="kpi-change up" id="kpiPortfolioChg">↑ Loading…</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-val" id="kpiLocks">0</div>
+                <div class="kpi-label">Active Locks</div>
+              </div>
+              <div class="kpi-icon ruby">🔒</div>
+            </div>
+            <div class="kpi-change" style="color:var(--amber);">⏱ Locks expire in 15 min</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-val" id="kpiOwned">0</div>
+                <div class="kpi-label">Properties Owned</div>
+              </div>
+              <div class="kpi-icon emerald">🏛</div>
+            </div>
+            <div class="kpi-change up">↑ Growing portfolio</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-val" id="kpiCurrency">USD</div>
+                <div class="kpi-label">Display Currency</div>
+              </div>
+              <div class="kpi-icon sapphire">💱</div>
+            </div>
+            <div class="kpi-change up">⚡ Rates refresh every 120s</div>
+          </div>
+        </div>
+
+        <!-- Main panels row -->
+        <div class="grid-2">
+
+          <!-- Active Locks Panel -->
+          <div class="dash-panel">
+            <div class="dash-panel-header">
+              <h3>🔒 Active Asset Locks</h3>
+              <span class="badge badge-amber">2 Active</span>
+            </div>
+            <div class="dash-panel-body">
+              <div class="lock-monitor-item">
+                <div class="lock-prop-thumb">🏛</div>
+                <div>
+                  <div class="lock-prop-name">Monaco Penthouse — Le Résidence</div>
+                  <div class="lock-prop-agent">ARR-2026-MC-0847 · Locked by you</div>
+                </div>
+                <div class="lock-timer">
+                  <div class="lock-timer-val" id="lockTimer1">12:44</div>
+                  <div class="lock-timer-label">remaining</div>
+                </div>
+              </div>
+              <div class="lock-monitor-item">
+                <div class="lock-prop-thumb">🌴</div>
+                <div>
+                  <div class="lock-prop-name">Lagos Waterfront Tower Suite</div>
+                  <div class="lock-prop-agent">ARR-2026-LG-0312 · Locked by you</div>
+                </div>
+                <div class="lock-timer">
+                  <div class="lock-timer-val" id="lockTimer2">08:17</div>
+                  <div class="lock-timer-label">remaining</div>
+                </div>
+              </div>
+              <div class="mt-16">
+                <div class="alert alert-warning" style="margin-bottom:0;font-size:.82rem;">
+                  ⚠ Submit earnest deposit to confirm locks before expiry. Locks release automatically.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Currency Panel -->
+          <div class="dash-panel">
+            <div class="dash-panel-header">
+              <h3>💱 Live Exchange Rates</h3>
+              <span class="badge badge-emerald" id="ratesCacheLabel">⚡ Cached 0s ago</span>
+            </div>
+            <div class="dash-panel-body">
+              <div class="ccy-row">
+                <div class="ccy-left">
+                  <span class="ccy-flag">🇬🇧</span>
+                  <div>
+                    <div class="ccy-name">British Pound</div>
+                    <div class="ccy-code">GBP/USD</div>
+                  </div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="ccy-rate-val" id="rGBP">0.7892</div>
+                  <div class="ccy-rate-chg up" id="rGBPChg">+0.12%</div>
+                </div>
+              </div>
+              <div class="ccy-row">
+                <div class="ccy-left">
+                  <span class="ccy-flag">🇳🇬</span>
+                  <div>
+                    <div class="ccy-name">Nigerian Naira</div>
+                    <div class="ccy-code">USD/NGN</div>
+                  </div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="ccy-rate-val" id="rNGN">1,502.40</div>
+                  <div class="ccy-rate-chg dn" id="rNGNChg">-0.08%</div>
+                </div>
+              </div>
+              <div class="ccy-row">
+                <div class="ccy-left">
+                  <span class="ccy-flag">🇦🇪</span>
+                  <div>
+                    <div class="ccy-name">UAE Dirham</div>
+                    <div class="ccy-code">AED/USD</div>
+                  </div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="ccy-rate-val" id="rAED">3.6725</div>
+                  <div class="ccy-rate-chg up" id="rAEDChg">+0.02%</div>
+                </div>
+              </div>
+              <div class="ccy-row">
+                <div class="ccy-left">
+                  <span class="ccy-flag">🇪🇺</span>
+                  <div>
+                    <div class="ccy-name">Euro</div>
+                    <div class="ccy-code">EUR/USD</div>
+                  </div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="ccy-rate-val" id="rEUR">0.9185</div>
+                  <div class="ccy-rate-chg dn" id="rEURChg">-0.05%</div>
+                </div>
+              </div>
+              <div class="ccy-row">
+                <div class="ccy-left">
+                  <span class="ccy-flag">🇯🇵</span>
+                  <div>
+                    <div class="ccy-name">Japanese Yen</div>
+                    <div class="ccy-code">USD/JPY</div>
+                  </div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="ccy-rate-val" id="rJPY">157.40</div>
+                  <div class="ccy-rate-chg up" id="rJPYChg">+0.31%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="dash-panel mt-24">
+          <div class="dash-panel-header">
+            <h3>📋 Recent Activity</h3>
+            <button class="btn btn-ghost btn-xs">View All</button>
+          </div>
+          <div class="dash-panel-body">
+            <div class="tx-item">
+              <div class="tx-dot gold">🔒</div>
+              <div style="flex:1;">
+                <div class="tx-text">Asset Lock Initiated — Monaco Penthouse</div>
+                <div class="tx-meta">ARR-2026-MC-0847 · Today, 14:32 UTC · Lock expires in 12:44</div>
+              </div>
+              <div class="tx-amount" style="color:var(--amber);">Pending</div>
+            </div>
+            <div class="tx-item">
+              <div class="tx-dot gold">🔒</div>
+              <div style="flex:1;">
+                <div class="tx-text">Asset Lock Initiated — Lagos Waterfront</div>
+                <div class="tx-meta">ARR-2026-LG-0312 · Today, 11:18 UTC</div>
+              </div>
+              <div class="tx-amount" style="color:var(--amber);">Pending</div>
+            </div>
+            <div class="tx-item">
+              <div class="tx-dot emerald">✓</div>
+              <div style="flex:1;">
+                <div class="tx-text">KYC Verification Submitted</div>
+                <div class="tx-meta">Identity & financial profile · Yesterday, 09:44 UTC</div>
+              </div>
+              <div class="tx-amount" style="color:var(--emerald-dark);font-size:.85rem;">Verified</div>
+            </div>
+            <div class="tx-item">
+              <div class="tx-dot sapphire">👤</div>
+              <div style="flex:1;">
+                <div class="tx-text">Account Created</div>
+                <div class="tx-meta">Welcome to Arris Real Estate · 2 days ago</div>
+              </div>
+              <div class="tx-amount" style="color:var(--text-muted);font-size:.85rem;">—</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /section-overview -->
+
+      <!-- ══ OTHER SECTIONS (shown on nav click) ══════════ -->
+      <div id="section-properties" style="display:none;">
+        <div class="alert alert-gold">
+          🏛 Your purchased properties will appear here after acquisition is completed.
+          <a href="index.html#properties" style="font-weight:700;color:var(--gold-deep);margin-left:8px;">Browse Listings →</a>
+        </div>
+      </div>
+      <div id="section-locks" style="display:none;">
+        <div class="alert alert-warning">
+          🔒 Active lock monitoring is shown in your Overview. Submit earnest deposit to confirm pending acquisitions.
+        </div>
+      </div>
+      <div id="section-watchlist" style="display:none;">
+        <div class="alert alert-info">🤍 Properties you save will appear in your watchlist.</div>
+      </div>
+      <div id="section-browse" style="display:none;">
+        <div class="alert alert-gold">
+          🌍 <a href="index.html#properties" style="font-weight:700;color:var(--gold-deep);">Click here to browse the full property portfolio →</a>
+        </div>
+      </div>
+      <div id="section-currency" style="display:none;">
+        <div class="alert alert-emerald" style="background:rgba(16,185,129,.08);color:#065f46;border:1px solid rgba(16,185,129,.25);">
+          💱 Full currency conversion table coming soon. Current rates are shown in the sidebar.
+        </div>
+      </div>
+      <div id="section-transactions" style="display:none;">
+        <div class="alert alert-info">📋 Full transaction history will appear here.</div>
+      </div>
+      <div id="section-kyc" style="display:none;">
+        <div class="dash-panel">
+          <div class="dash-panel-header">
+            <h3>🛡 KYC Verification Status</h3>
+          </div>
+          <div class="dash-panel-body" id="kycStatusBody">
+            <div class="alert alert-gold">Loading KYC status…</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /dash-content -->
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+let currentSection = 'overview';
+
+function showSection(name) {
+  document.querySelectorAll('[id^="section-"]').forEach(el => el.style.display = 'none');
+  const target = document.getElementById('section-' + name);
+  if (target) target.style.display = '';
+  currentSection = name;
+  document.querySelectorAll('.dash-nav-item').forEach(el => el.classList.remove('active'));
+  event?.currentTarget?.classList.add('active');
+  const titles = {
+    overview:'Portfolio Overview', properties:'My Properties',
+    locks:'Active Asset Locks', watchlist:'Watchlist',
+    browse:'Browse Listings', currency:'Currency Rates',
+    transactions:'Transactions', kyc:'KYC Status'
+  };
+  document.getElementById('pageTitle').textContent = titles[name] || name;
+}
+
+async function doSignOut() {
+  await SupabaseAuth.signOut();
+}
+
+// ── Live rate simulator (replaces Redis in browser context) ──
+const rates = { GBP: 0.7892, NGN: 1502.4, AED: 3.6725, EUR: 0.9185, JPY: 157.4 };
+let cacheAge = 0;
+
+function refreshRates() {
+  rates.GBP += (Math.random() - 0.5) * 0.0015;
+  rates.NGN += (Math.random() - 0.5) * 3;
+  rates.EUR += (Math.random() - 0.5) * 0.002;
+  rates.JPY += (Math.random() - 0.5) * 0.5;
+  cacheAge = 0;
+
+  const fmt4 = n => n.toFixed(4);
+  const fmt2 = n => n.toFixed(2);
+  document.getElementById('rGBP').textContent = fmt4(rates.GBP);
+  document.getElementById('rNGN').textContent = rates.NGN.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('rAED').textContent = fmt4(rates.AED);
+  document.getElementById('rEUR').textContent = fmt4(rates.EUR);
+  document.getElementById('rJPY').textContent = fmt2(rates.JPY);
+  document.getElementById('sideGBP').textContent = fmt4(rates.GBP);
+  document.getElementById('sideNGN').textContent = rates.NGN.toLocaleString('en',{minimumFractionDigits:1,maximumFractionDigits:1});
+  document.getElementById('sideAED').textContent = fmt4(rates.AED);
+  document.getElementById('sideEUR').textContent = fmt4(rates.EUR);
+}
+setInterval(refreshRates, 120000); // 120s TTL mirror
+
+setInterval(() => {
+  cacheAge++;
+  const label = document.getElementById('ratesCacheLabel');
+  if (label) label.textContent = '⚡ Cached ' + cacheAge + 's ago';
+}, 1000);
+
+// ── Lock timers ──────────────────────────────────────────────
+let t1 = 764, t2 = 497;
+function fmt(s) { return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+setInterval(() => {
+  if (t1 > 0) t1--;
+  if (t2 > 0) t2--;
+  const el1 = document.getElementById('lockTimer1');
+  const el2 = document.getElementById('lockTimer2');
+  if (el1) { el1.textContent = fmt(t1); el1.style.color = t1 < 120 ? '#ef4444' : 'var(--amber)'; }
+  if (el2) { el2.textContent = fmt(t2); el2.style.color = t2 < 120 ? '#ef4444' : 'var(--amber)'; }
+}, 1000);
+
+// ── Page init ────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const session = await SupabaseAuth.getSession();
+    if (!session) { window.location.href = 'login.html'; return; }
+    const profile = await SupabaseAuth.getProfile();
+    if (profile) {
+      const name = (profile.first_name || '') + ' ' + (profile.last_name || '');
+      document.getElementById('userName').textContent = name.trim() || 'Investor';
+      document.getElementById('userRole').textContent  = profile.role || 'investor';
+      document.getElementById('userAvatar').textContent = (profile.first_name || 'I').charAt(0).toUpperCase();
+      document.getElementById('kpiPortfolio').textContent = '$6,100,000';
+      document.getElementById('kpiLocks').textContent     = '2';
+      document.getElementById('kpiOwned').textContent     = '1';
+      document.getElementById('kpiPortfolioChg').textContent = '↑ +4.2% since last month';
+    }
+    // KYC status
+    const kyc = await KYCService.getMine();
+    const kycBody = document.getElementById('kycStatusBody');
+    if (kycBody) {
+      if (!kyc) {
+        kycBody.innerHTML = '<div class="alert alert-warning">⚠ KYC not started. <a href="kyc1.html" style="font-weight:700;color:var(--gold-deep);">Complete verification →</a></div>';
+      } else {
+        const statusMap = {
+          draft: '<span class="badge badge-amber">Draft</span>',
+          under_review: '<span class="badge badge-sapphire">Under Review</span>',
+          verified: '<span class="badge badge-emerald">✓ Verified</span>',
+          rejected: '<span class="badge badge-danger">Rejected</span>'
+        };
+        kycBody.innerHTML = '<div class="flex-between"><span style="font-size:.9rem;font-weight:600;">Verification Status</span>' +
+          (statusMap[kyc.status] || '<span class="badge">Unknown</span>') + '</div>' +
+          (kyc.status === 'verified' ? '<div class="alert alert-success mt-16" style="margin-bottom:0;">✓ Your identity has been verified. You can lock and acquire properties.</div>' : '') +
+          (kyc.status === 'under_review' ? '<div class="alert alert-info mt-16" style="margin-bottom:0;">⏳ Our compliance team is reviewing your documents. Usually within 24 hours.</div>' : '');
+      }
+    }
+  } catch (err) {
+    console.warn('Dashboard init:', err.message);
+  }
+});
+</script>
+</body>
+</html>

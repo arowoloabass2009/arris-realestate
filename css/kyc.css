@@ -1,0 +1,60 @@
+/* ============================================================
+   ARRIS REAL ESTATE — KYC / Onboarding Pages
+   ============================================================ */
+
+.kyc-root{min-height:100vh;background:var(--bg);padding-top:var(--navbar-h);}
+
+.kyc-header{background:linear-gradient(135deg,var(--ink),var(--ink-light));
+  padding:48px 0;text-align:center;position:relative;overflow:hidden;}
+.kyc-header::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 60%,rgba(201,168,76,.1) 0%,transparent 55%);
+  pointer-events:none;}
+.kyc-header h1{color:#fff;font-size:clamp(1.5rem,2.8vw,2.2rem);margin-bottom:10px;}
+.kyc-header p{color:rgba(255,255,255,.62);font-size:.95rem;}
+.kyc-header .badge{margin-bottom:14px;}
+
+/* Progress Steps */
+.kyc-steps{display:flex;align-items:center;justify-content:center;gap:0;
+  padding:28px 0;background:var(--surface);border-bottom:1px solid var(--border-light);}
+.kyc-step{display:flex;align-items:center;gap:10px;}
+.kyc-step-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:.85rem;font-weight:800;border:2px solid var(--border);
+  background:var(--surface);color:var(--text-muted);transition:var(--transition);}
+.kyc-step.done .kyc-step-num{background:var(--emerald);border-color:var(--emerald);color:#fff;}
+.kyc-step.active .kyc-step-num{background:var(--gold);border-color:var(--gold);color:var(--ink);
+  animation:lockPulse 2s ease-in-out infinite;}
+.kyc-step-label{font-size:.8rem;font-weight:700;color:var(--text-muted);transition:var(--transition);}
+.kyc-step.active .kyc-step-label{color:var(--ink);}
+.kyc-step.done .kyc-step-label{color:var(--emerald-dark);}
+.kyc-step-connector{width:60px;height:2px;background:var(--border);margin:0 6px;transition:var(--transition);}
+.kyc-step.done + .kyc-step-connector,.kyc-step.done .kyc-step-connector{background:var(--emerald);}
+
+.kyc-body{max-width:780px;margin:0 auto;padding:52px 32px;}
+.kyc-card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border-light);
+  box-shadow:var(--shadow-sm);padding:40px;}
+
+.kyc-section-title{font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:24px;
+  padding-bottom:14px;border-bottom:2px solid var(--gold);display:inline-block;
+  font-family:var(--font-display);}
+
+/* File upload */
+.file-upload-area{border:2px dashed var(--border-gold);border-radius:var(--radius-sm);
+  padding:32px;text-align:center;cursor:pointer;transition:var(--transition);
+  background:rgba(201,168,76,.03);}
+.file-upload-area:hover{border-color:var(--gold);background:rgba(201,168,76,.07);}
+.file-upload-area.dragover{border-color:var(--gold);background:rgba(201,168,76,.1);
+  box-shadow:0 0 0 4px rgba(201,168,76,.12);}
+.file-upload-icon{font-size:2.5rem;margin-bottom:12px;}
+.file-upload-text{font-size:.9rem;color:var(--text-soft);}
+.file-upload-text strong{color:var(--gold-deep);}
+.file-upload-sub{font-size:.78rem;color:var(--text-muted);margin-top:4px;}
+
+.kyc-nav{display:flex;align-items:center;justify-content:space-between;margin-top:40px;
+  padding-top:28px;border-top:1px solid var(--border-light);}
+
+@media(max-width:640px){
+  .kyc-body{padding:32px 16px;}
+  .kyc-card{padding:24px;}
+  .kyc-steps{flex-wrap:wrap;gap:16px;}
+  .kyc-step-connector{display:none;}
+}

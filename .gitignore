@@ -1,0 +1,6 @@
+node_modules/
+js/app.js
+js/app.js.map
+.env
+.DS_Store
+*.log

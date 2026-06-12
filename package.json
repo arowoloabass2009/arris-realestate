@@ -1,0 +1,15 @@
+{
+  "name": "arris-realestate",
+  "version": "1.0.0",
+  "description": "Arris Real Estate — Global Luxury Property Platform with Live Currency Intelligence",
+  "scripts": {
+    "dev": "browser-sync start --config bs-config.json",
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "serve": "browser-sync start --config bs-config.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "browser-sync": "^3.0.2"
+  }
+}

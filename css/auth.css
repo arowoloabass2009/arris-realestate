@@ -1,0 +1,111 @@
+/* ============================================================
+   ARRIS REAL ESTATE — Auth Pages (Login & Sign Up)
+   ============================================================ */
+
+.auth-root{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;}
+
+/* ── Left Visual Panel ───────────────────────────────────── */
+.auth-visual{background:linear-gradient(158deg,var(--ink) 0%,var(--ink-mid) 45%,#0d2b52 100%);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:56px 60px;position:relative;overflow:hidden;}
+
+.auth-visual::before{content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(ellipse at 18% 28%,rgba(201,168,76,.12) 0%,transparent 52%),
+    radial-gradient(ellipse at 82% 72%,rgba(16,185,129,.07) 0%,transparent 48%);
+  pointer-events:none;}
+
+/* Blueprint grid lines */
+.auth-visual::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(201,168,76,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,.025) 1px,transparent 1px);
+  background-size:50px 50px;}
+
+/* Floating property icons */
+.prop-symbols{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.prop-sym{position:absolute;font-size:var(--sz,3rem);
+  color:rgba(201,168,76,.07);animation:mathFloat var(--dur,5s) ease-in-out infinite;
+  animation-delay:var(--del,0s);}
+
+.auth-visual-brand{position:relative;z-index:1;}
+.auth-visual-brand a{display:flex;align-items:center;gap:14px;}
+.auth-visual-logo{width:54px;height:54px;background:rgba(201,168,76,.18);
+  border:2px solid rgba(201,168,76,.38);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--gold);}
+.auth-visual-name{font-size:1.08rem;font-weight:700;color:#fff;font-family:var(--font-display);}
+.auth-visual-name span{color:var(--gold);}
+.auth-visual-name small{display:block;font-size:.58rem;font-weight:700;
+  color:rgba(255,255,255,.4);letter-spacing:.15em;text-transform:uppercase;
+  margin-top:-2px;font-family:var(--font);}
+
+.auth-visual-content{position:relative;z-index:1;}
+.auth-visual-badge{display:inline-flex;align-items:center;gap:7px;
+  background:rgba(201,168,76,.18);border:1px solid rgba(201,168,76,.3);
+  color:var(--gold-bright);border-radius:3px;padding:7px 18px;
+  font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:26px;}
+
+.auth-visual-title{font-size:clamp(2rem,3.6vw,3rem);font-weight:700;color:#fff;
+  line-height:1.14;font-family:var(--font-display);margin-bottom:22px;}
+.auth-visual-title span{color:var(--gold);}
+.auth-visual-desc{font-size:.98rem;color:rgba(255,255,255,.62);line-height:1.82;max-width:380px;}
+
+.auth-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px;}
+.auth-stat-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:8px;padding:18px;}
+.auth-stat-box-num{font-size:1.8rem;font-weight:700;font-family:var(--font-display);line-height:1;}
+.auth-stat-box-label{font-size:.7rem;color:rgba(255,255,255,.45);margin-top:4px;
+  font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+
+.auth-bottom-strip{display:flex;align-items:center;gap:12px;position:relative;z-index:1;}
+.auth-bottom-strip span{font-size:.78rem;color:rgba(255,255,255,.38);}
+
+/* ── Right Form Panel ─────────────────────────────────────── */
+.auth-form-panel{display:flex;align-items:center;justify-content:center;
+  padding:56px 44px;background:var(--surface);overflow-y:auto;}
+.auth-form-box{width:100%;max-width:480px;}
+
+.auth-form-header{margin-bottom:36px;}
+.auth-form-header h2{font-size:clamp(1.65rem,2.5vw,2.2rem);font-weight:700;color:var(--ink);
+  margin-bottom:8px;font-family:var(--font-display);}
+.auth-form-header p{font-size:.95rem;color:var(--text-soft);line-height:1.68;}
+.auth-form-header .badge{margin-bottom:12px;}
+
+/* Role cards */
+.role-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;}
+.role-card{border:2px solid var(--border);border-radius:var(--radius-xs);
+  padding:16px 10px;text-align:center;cursor:pointer;transition:var(--transition);background:var(--surface);}
+.role-card:hover{border-color:var(--gold);background:rgba(201,168,76,.04);}
+.role-card.selected{border-color:var(--gold);background:rgba(201,168,76,.08);
+  box-shadow:0 0 0 3px rgba(201,168,76,.18);}
+.role-card-icon{font-size:1.5rem;margin-bottom:6px;}
+.role-card-label{font-size:.8rem;font-weight:700;color:var(--ink);}
+.role-card-sub{font-size:.68rem;color:var(--text-muted);margin-top:2px;}
+.role-card input[type="radio"]{display:none;}
+
+.pw-strength{margin-top:8px;}
+.pw-strength-segs{display:flex;gap:4px;}
+.pw-strength-seg{height:3px;flex:1;border-radius:2px;background:var(--border);transition:background .3s;}
+.pw-strength-label{font-size:.74rem;font-weight:700;margin-top:5px;color:var(--text-muted);}
+
+.auth-divider{display:flex;align-items:center;gap:16px;margin:24px 0;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.auth-divider span{font-size:.82rem;color:var(--text-muted);white-space:nowrap;font-weight:600;}
+
+.social-btn{display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:12px;border:2px solid var(--border);border-radius:var(--radius-xs);
+  font-size:.88rem;font-weight:600;color:var(--text);background:var(--surface);
+  cursor:pointer;transition:var(--transition);}
+.social-btn:hover{border-color:var(--gold);background:rgba(201,168,76,.04);}
+
+.auth-footer{margin-top:28px;text-align:center;font-size:.88rem;color:var(--text-muted);}
+.auth-footer a{color:var(--gold-deep);font-weight:700;}
+.auth-footer a:hover{text-decoration:underline;}
+
+@keyframes mathFloat{0%,100%{transform:translateY(0) rotate(0deg);}
+  33%{transform:translateY(-10px) rotate(4deg);}66%{transform:translateY(-5px) rotate(-3deg);}}
+
+@media(max-width:900px){
+  .auth-root{grid-template-columns:1fr;}
+  .auth-visual{display:none;}
+  .auth-form-panel{padding:44px 24px;min-height:100vh;}
+}

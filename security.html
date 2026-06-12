@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Security & Compliance — Arris Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/security.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo">⌂</div>
+      <span class="navbar-name">Arris <span>Real Estate</span><small>Global Luxury Portfolio</small></span>
+    </a>
+    <div class="navbar-actions">
+      <a href="login.html"  class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="signup.html" class="btn btn-gold btn-sm">Register</a>
+    </div>
+  </div>
+</nav>
+
+<div class="security-root">
+
+  <div class="security-header">
+    <div class="container">
+      <span class="badge badge-gold mb-16">🔐 Enterprise Security</span>
+      <h1 class="display-3" style="color:#fff;">Security & Compliance</h1>
+      <p class="lead" style="color:rgba(255,255,255,.65);max-width:560px;margin:12px auto 0;">
+        Arris Real Estate operates under the strictest international financial and data-security standards — protecting your assets, identity, and transactions at every level.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- Compliance Badges -->
+      <div class="section-title text-center reveal">
+        <span class="badge badge-ink mb-12">✦ Certifications</span>
+        <h2 class="display-3">Our Compliance Framework</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="grid-2 reveal" style="max-width:800px;margin:0 auto 64px;">
+        <div class="compliance-badge">
+          <div class="compliance-badge-icon">🛡</div>
+          <div class="compliance-badge-text">
+            <strong>ISO/IEC 27001:2022</strong>
+            <span>Information Security Management · Certified</span>
+          </div>
+        </div>
+        <div class="compliance-badge">
+          <div class="compliance-badge-icon">🇪🇺</div>
+          <div class="compliance-badge-text">
+            <strong>GDPR Compliant</strong>
+            <span>EU General Data Protection Regulation</span>
+          </div>
+        </div>
+        <div class="compliance-badge">
+          <div class="compliance-badge-icon">🇳🇬</div>
+          <div class="compliance-badge-text">
+            <strong>NDPR Compliant</strong>
+            <span>Nigeria Data Protection Regulation</span>
+          </div>
+        </div>
+        <div class="compliance-badge">
+          <div class="compliance-badge-icon">🌍</div>
+          <div class="compliance-badge-text">
+            <strong>FATF Standards</strong>
+            <span>Financial Action Task Force AML/CFT</span>
+          </div>
+        </div>
+        <div class="compliance-badge">
+          <div class="compliance-badge-icon">💳</div>
+          <div class="compliance-badge-text">
+            <strong>PCI DSS Level 1</strong>
+            <span>Payment Card Industry Data Security Standard</span>
+          </div>
+        </div>
+        <div class="compliance-badge">
+          <div class="compliance-badge-icon">🔐</div>
+          <div class="compliance-badge-text">
+            <strong>256-bit TLS 1.3</strong>
+            <span>All data in transit & at rest encrypted</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Cards -->
+      <div class="grid-3 reveal">
+        <div class="security-card">
+          <div class="security-card-icon gold">🔒</div>
+          <h3>Pessimistic Asset Locking</h3>
+          <p>All property reservation transactions use PostgreSQL <code>SELECT FOR UPDATE</code> row-level locks within atomic transactions. Once a lock is acquired, no concurrent transaction can modify or reserve the same asset.</p>
+        </div>
+        <div class="security-card">
+          <div class="security-card-icon emerald">⏱</div>
+          <h3>Automatic Lock Expiry</h3>
+          <p>A Go background goroutine polls active locks every 30 seconds. If an earnest deposit token is not verified within 15 minutes, the lock is automatically released — preventing asset squatting.</p>
+        </div>
+        <div class="security-card">
+          <div class="security-card-icon ink">💱</div>
+          <h3>Immutable Base Currency</h3>
+          <p>All property prices are stored immutably in USD as a <code>bigint</code> (minor unit: cents). Converted prices are computed on-the-fly from Redis-cached interbank rates — no price manipulation risk.</p>
+        </div>
+        <div class="security-card">
+          <div class="security-card-icon sapphire">🗄</div>
+          <h3>Distributed Database Sharding</h3>
+          <p>Properties are sharded by geographic region across distributed PostgreSQL nodes. Each shard operates independently with full ACID guarantees while cross-shard queries use a global coordinator.</p>
+        </div>
+        <div class="security-card">
+          <div class="security-card-icon gold">🛡</div>
+          <h3>Multi-Stage KYC / AML</h3>
+          <p>Every investor completes identity verification (government ID + liveness check), source-of-funds declaration, PEP screening, and international sanctions check before any lock can be placed.</p>
+        </div>
+        <div class="security-card">
+          <div class="security-card-icon emerald">📝</div>
+          <h3>Immutable Audit Trail</h3>
+          <p>Every asset lock, unlock, price query, currency conversion, and user action is written to an append-only audit log with nanosecond timestamps, user ID, and IP hash — tamper-proof by design.</p>
+        </div>
+      </div>
+
+      <!-- Technical Architecture Section -->
+      <div class="section-title text-center reveal mt-48">
+        <span class="badge badge-gold mb-12">⚙ Backend Architecture</span>
+        <h2 class="display-3">How the Go Microservice Works</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="card reveal" style="max-width:900px;margin:0 auto;">
+        <div class="card-body">
+          <div style="font-family:var(--font-mono);font-size:.85rem;color:var(--text-soft);line-height:1.9;">
+            <div style="color:var(--text-muted);margin-bottom:16px;">// LockPropertyAsset — Go handler summary</div>
+            <div><span style="color:var(--gold-deep);font-weight:700;">func</span> LockPropertyAsset(w http.ResponseWriter, r *http.Request)</div>
+            <div style="padding-left:20px;">1. Validate JWT session token → extract investor_id</div>
+            <div style="padding-left:20px;">2. Decode property_id from request body</div>
+            <div style="padding-left:20px;">3. BEGIN transaction on shard for property region</div>
+            <div style="padding-left:20px;">4. <span style="color:var(--ruby);">SELECT ... FROM properties WHERE id=$1 FOR UPDATE</span></div>
+            <div style="padding-left:20px;">5. Check inventory_locks for active lock → return 409 if exists</div>
+            <div style="padding-left:20px;">6. Fetch USD price from property record (bigint cents)</div>
+            <div style="padding-left:20px;">7. GET Redis key <span style="color:var(--emerald-dark);">"rates:{currency}"</span> → TTL 120s</div>
+            <div style="padding-left:20px;">8. Compute local price = base_price_cents × rate / 100</div>
+            <div style="padding-left:20px;">9. INSERT into inventory_locks (expires_at = NOW() + 15min)</div>
+            <div style="padding-left:20px;">10. COMMIT → return TransactionTicket JSON</div>
+            <div style="color:var(--text-muted);margin-top:16px;">// Background cleaner goroutine (runs every 30s)</div>
+            <div><span style="color:var(--gold-deep);font-weight:700;">go</span> func LockCleanerTask(db *sql.DB, done &lt;-chan struct{})</div>
+            <div style="padding-left:20px;">DELETE FROM inventory_locks WHERE expires_at &lt; NOW() AND deposit_verified = FALSE</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:24px 0;
+      border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap;gap:16px;">
+      <a href="index.html" style="display:flex;align-items:center;gap:12px;">
+        <div style="width:38px;height:38px;background:rgba(201,168,76,.18);border:1.5px solid rgba(201,168,76,.35);
+          border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--gold);">⌂</div>
+        <span style="font-size:.95rem;font-weight:700;color:#fff;font-family:var(--font-display);">Arris <span style="color:var(--gold);">Real Estate</span></span>
+      </a>
+      <span style="font-size:.78rem;color:rgba(255,255,255,.35);">© 2026 Arris Real Estate. ISO 27001 · GDPR · NDPR · FATF Compliant.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+});
+</script>
+</body>
+</html>

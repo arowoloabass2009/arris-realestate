@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Arris Real Estate — Global Luxury Property Platform</title>
+  <meta name="description" content="Arris Real Estate — Acquire, lock and transact world-class luxury properties across Monaco, London, Lagos, Dubai and New York. Live multi-currency pricing powered by real-time exchange rates."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/splash.css"/>
+</head>
+<body>
+
+<!-- ════════════ LIVE CURRENCY TICKER ════════════════════ -->
+<div class="currency-ticker" id="currencyTicker">
+  <div class="ticker-inner" id="tickerInner">
+    <!-- populated by JS -->
+  </div>
+</div>
+
+<!-- ════════════════════════ NAVBAR ══════════════════════ -->
+<nav class="navbar transparent" id="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo">⌂</div>
+      <span class="navbar-name">Arris <span>Real Estate</span><small>Global Luxury Portfolio</small></span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="#properties"   class="nav-link">Properties</a></li>
+      <li><a href="#locations"    class="nav-link">Destinations</a></li>
+      <li><a href="#features"     class="nav-link">Platform</a></li>
+      <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+      <li><a href="#contact"      class="nav-link">Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="login.html"  class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="signup.html" class="btn btn-gold btn-sm">Register</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ════════════════════════ HERO ════════════════════════ -->
+<section class="hero" id="home">
+  <div class="container hero-inner">
+
+    <!-- Left: Content -->
+    <div class="hero-content animate-fadeInUp">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Global Luxury Properties · Live Multi-Currency Pricing
+      </div>
+      <h1 class="hero-title display-1">
+        Acquire the World's<br/>
+        <span class="line-gold">Finest Properties</span><br/>
+        <span class="line-outline">Without Borders</span>
+      </h1>
+      <p class="hero-desc">
+        From a Monaco penthouse to a Lagos waterfront estate — Arris locks your chosen
+        property in real time, converts pricing across 12 currencies on-the-fly, and
+        protects your acquisition with institutional-grade transaction security.
+      </p>
+      <div class="hero-actions">
+        <a href="signup.html" class="btn btn-gold btn-lg">
+          Start Acquiring
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </a>
+        <a href="#properties" class="btn btn-outline-white btn-lg">Browse Portfolio</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-val"><span data-counter="3200">0</span>+</div>
+          <div class="hero-stat-label">Properties</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val"><span data-counter="28">0</span></div>
+          <div class="hero-stat-label">Countries</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val"><span data-counter="12">0</span></div>
+          <div class="hero-stat-label">Currencies</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val"><span data-counter="98">0</span>%</div>
+          <div class="hero-stat-label">Secure Tx</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Live Property Card -->
+    <div class="hero-visual animate-slideInRight">
+      <div class="hero-showcase">
+
+        <!-- Accent chips -->
+        <div class="hero-accent-1">
+          <div class="accent-val">$24.8M</div>
+          <div class="accent-label">Portfolio High</div>
+        </div>
+        <div class="hero-accent-2">
+          <span class="accent-icon">🔒</span>
+          <div class="accent-text">
+            <strong>Asset Locked</strong>
+            <span>Investor in Monaco</span>
+          </div>
+        </div>
+
+        <!-- Main property card -->
+        <div class="hero-prop-card">
+          <div class="hero-prop-img">
+            <div class="prop-visual-bg">🏙</div>
+            <div class="prop-building-icon">🏛</div>
+            <div class="hero-prop-price-tag">$4,750,000 USD</div>
+            <div class="hero-prop-status">
+              <span class="lock-badge available"><span class="lock-dot"></span>Available</span>
+            </div>
+          </div>
+          <div class="hero-prop-body">
+            <div class="hero-prop-loc">📍 Monaco, Monte Carlo</div>
+            <div class="hero-prop-name">Le Résidence Bellevue — Penthouse Duplex</div>
+            <div class="hero-prop-meta">
+              <div class="hero-meta-item">
+                <div class="hero-meta-val">680</div>
+                <div class="hero-meta-label">m² Area</div>
+              </div>
+              <div class="hero-meta-item">
+                <div class="hero-meta-val">5</div>
+                <div class="hero-meta-label">Bedrooms</div>
+              </div>
+              <div class="hero-meta-item">
+                <div class="hero-meta-val">4</div>
+                <div class="hero-meta-label">Bathrooms</div>
+              </div>
+            </div>
+            <div class="hero-prop-footer">
+              <span class="badge badge-gold">🏆 Luxury</span>
+              <a href="login.html" class="btn btn-gold btn-xs">Lock Asset</a>
+            </div>
+          </div>
+          <!-- Live currency conversion -->
+          <div class="hero-currency-strip">
+            <div class="hero-currency-title">⚡ Live Pricing — 120s Cache</div>
+            <div class="hero-currency-list" id="heroCurrencyList">
+              <div class="hero-currency-item">
+                <span class="hero-currency-flag">🇬🇧</span>
+                <span class="hero-currency-pair">GBP</span>
+                <span class="hero-currency-val" id="ccyGBP">£3,752,500</span>
+              </div>
+              <div class="hero-currency-item">
+                <span class="hero-currency-flag">🇳🇬</span>
+                <span class="hero-currency-pair">NGN</span>
+                <span class="hero-currency-val" id="ccyNGN">₦7.13B</span>
+              </div>
+              <div class="hero-currency-item">
+                <span class="hero-currency-flag">🇦🇪</span>
+                <span class="hero-currency-pair">AED</span>
+                <span class="hero-currency-val" id="ccyAED">AED 17.44M</span>
+              </div>
+              <div class="hero-currency-item">
+                <span class="hero-currency-flag">🇪🇺</span>
+                <span class="hero-currency-pair">EUR</span>
+                <span class="hero-currency-val" id="ccyEUR">€4,370,000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════ DESTINATIONS BAND ═══════════════════════ -->
+<div class="destinations-band">
+  <div class="container">
+    <div class="dest-inner">
+      <span class="dest-label">Markets</span>
+      <span class="dest-pill active">🇲🇨 Monaco</span>
+      <span class="dest-pill">🇬🇧 London</span>
+      <span class="dest-pill">🇳🇬 Lagos</span>
+      <span class="dest-pill">🇦🇪 Dubai</span>
+      <span class="dest-pill">🇺🇸 New York</span>
+      <span class="dest-pill">🇫🇷 Paris</span>
+      <span class="dest-pill">🇨🇭 Geneva</span>
+      <span class="dest-pill">🇸🇬 Singapore</span>
+      <span class="dest-pill">🇿🇦 Cape Town</span>
+      <span class="dest-pill">🇨🇾 Cyprus</span>
+      <span class="dest-pill">🇵🇹 Lisbon</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SEARCH BAR ═══════════════════════════════ -->
+<div class="search-bar-section" id="properties">
+  <div class="container">
+    <div class="search-bar-inner">
+      <div class="search-field">
+        <label>Location</label>
+        <input type="text" id="searchLocation" placeholder="Monaco, Lagos, Dubai…"/>
+      </div>
+      <div class="search-field">
+        <label>Property Type</label>
+        <select id="searchType" class="form-select">
+          <option value="">All Types</option>
+          <option>Penthouse</option>
+          <option>Villa</option>
+          <option>Mansion</option>
+          <option>Commercial</option>
+          <option>Land</option>
+          <option>Duplex</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>Price Range (USD)</label>
+        <select id="searchBudget" class="form-select">
+          <option value="">Any Price</option>
+          <option value="0-1000000">Under $1M</option>
+          <option value="1000000-5000000">$1M – $5M</option>
+          <option value="5000000-15000000">$5M – $15M</option>
+          <option value="15000000-99999999">$15M+</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>Currency</label>
+        <select id="searchCurrency" class="form-select">
+          <option value="USD">🇺🇸 USD</option>
+          <option value="GBP">🇬🇧 GBP</option>
+          <option value="EUR">🇪🇺 EUR</option>
+          <option value="NGN">🇳🇬 NGN</option>
+          <option value="AED">🇦🇪 AED</option>
+          <option value="JPY">🇯🇵 JPY</option>
+        </select>
+      </div>
+      <button class="btn btn-gold" onclick="searchProperties()">
+        Search
+        <svg viewBox="0 0 20 20" fill="currentColor" style="width:16px;height:16px;"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ MARQUEE ══════════════════════════════════ -->
+<div class="marquee-strip">
+  <div class="marquee-inner" aria-hidden="true">
+    <div class="marquee-item">🏛 Monaco Penthouse <span>$4.75M</span></div>
+    <div class="marquee-item">🌴 Dubai Palm Villa <span>$8.2M</span></div>
+    <div class="marquee-item">🏙 Lagos Waterfront <span>₦6.8B</span></div>
+    <div class="marquee-item">🗼 Paris Haussmann <span>€3.1M</span></div>
+    <div class="marquee-item">🌉 London Mayfair <span>£9.5M</span></div>
+    <div class="marquee-item">🗽 New York Triplex <span>$14.7M</span></div>
+    <div class="marquee-item">⛱ Santorini Villa <span>€2.4M</span></div>
+    <div class="marquee-item">🌊 Cape Town Clifton <span>$6.3M</span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item">🏛 Monaco Penthouse <span>$4.75M</span></div>
+    <div class="marquee-item">🌴 Dubai Palm Villa <span>$8.2M</span></div>
+    <div class="marquee-item">🏙 Lagos Waterfront <span>₦6.8B</span></div>
+    <div class="marquee-item">🗼 Paris Haussmann <span>€3.1M</span></div>
+    <div class="marquee-item">🌉 London Mayfair <span>£9.5M</span></div>
+    <div class="marquee-item">🗽 New York Triplex <span>$14.7M</span></div>
+    <div class="marquee-item">⛱ Santorini Villa <span>€2.4M</span></div>
+    <div class="marquee-item">🌊 Cape Town Clifton <span>$6.3M</span></div>
+  </div>
+</div>
+
+<!-- ════════════ FEATURED PROPERTIES ═════════════════════ -->
+<div class="featured-strip">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-gold mb-12">✦ Curated Portfolio</span>
+      <h2 class="display-3">Exclusive Listings</h2>
+      <div class="divider"></div>
+      <p class="lead">A hand-picked selection from our global portfolio — each priced in your preferred currency, available for instant asset locking.</p>
+    </div>
+
+    <div class="grid-3 reveal" id="propertyGrid">
+      <!-- Property 1 -->
+      <div class="prop-card">
+        <div class="prop-card-img">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a1628,#1a3460);
+            display:flex;align-items:center;justify-content:center;font-size:5rem;">🏛</div>
+          <div class="prop-card-badges">
+            <span class="badge badge-luxury">Luxury</span>
+            <span class="badge badge-gold">New</span>
+          </div>
+          <div class="prop-card-actions">
+            <button class="prop-action-btn" title="Save" onclick="toggleSave(this)">🤍</button>
+          </div>
+          <div class="prop-img-overlay">
+            <a href="login.html" class="btn btn-gold btn-sm">Lock Asset</a>
+          </div>
+        </div>
+        <div class="prop-card-body">
+          <div class="prop-location">📍 Monaco, Monte Carlo</div>
+          <div class="prop-title">Le Résidence Bellevue — Penthouse Duplex</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <div class="prop-price" id="price-1">$4,750,000</div>
+            <span class="lock-badge available"><span class="lock-dot"></span>Available</span>
+          </div>
+          <div class="prop-price-sub" id="price-1-sub">USD base price · Click currency to convert</div>
+          <div class="prop-meta">
+            <div class="prop-meta-item">🛏 5 Beds</div>
+            <div class="prop-meta-item">🛁 4 Baths</div>
+            <div class="prop-meta-item">📐 680 m²</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Property 2 -->
+      <div class="prop-card">
+        <div class="prop-card-img">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a2e,#16213e);
+            display:flex;align-items:center;justify-content:center;font-size:5rem;">🌴</div>
+          <div class="prop-card-badges">
+            <span class="badge badge-luxury">Luxury</span>
+          </div>
+          <div class="prop-card-actions">
+            <button class="prop-action-btn" title="Save" onclick="toggleSave(this)">🤍</button>
+          </div>
+          <div class="prop-img-overlay">
+            <a href="login.html" class="btn btn-gold btn-sm">Lock Asset</a>
+          </div>
+        </div>
+        <div class="prop-card-body">
+          <div class="prop-location">📍 Dubai, Palm Jumeirah</div>
+          <div class="prop-title">Frond E Signature Villa — Beachfront Estate</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <div class="prop-price" id="price-2">$8,200,000</div>
+            <span class="lock-badge locked"><span class="lock-dot"></span>Locked</span>
+          </div>
+          <div class="prop-price-sub" id="price-2-sub">USD base price · Locked for 15 min</div>
+          <div class="prop-meta">
+            <div class="prop-meta-item">🛏 7 Beds</div>
+            <div class="prop-meta-item">🛁 6 Baths</div>
+            <div class="prop-meta-item">📐 1,240 m²</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Property 3 -->
+      <div class="prop-card">
+        <div class="prop-card-img">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#0d2547,#1e4c8a);
+            display:flex;align-items:center;justify-content:center;font-size:5rem;">🏙</div>
+          <div class="prop-card-badges">
+            <span class="badge badge-emerald">New</span>
+          </div>
+          <div class="prop-card-actions">
+            <button class="prop-action-btn" title="Save" onclick="toggleSave(this)">🤍</button>
+          </div>
+          <div class="prop-img-overlay">
+            <a href="login.html" class="btn btn-gold btn-sm">Lock Asset</a>
+          </div>
+        </div>
+        <div class="prop-card-body">
+          <div class="prop-location">📍 Lagos, Victoria Island</div>
+          <div class="prop-title">The Eko Waterfront Residences — Tower Suite</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <div class="prop-price" id="price-3">$1,350,000</div>
+            <span class="lock-badge available"><span class="lock-dot"></span>Available</span>
+          </div>
+          <div class="prop-price-sub" id="price-3-sub">USD base price</div>
+          <div class="prop-meta">
+            <div class="prop-meta-item">🛏 4 Beds</div>
+            <div class="prop-meta-item">🛁 3 Baths</div>
+            <div class="prop-meta-item">📐 320 m²</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Property 4 -->
+      <div class="prop-card">
+        <div class="prop-card-img">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#2d1b69,#11998e);
+            display:flex;align-items:center;justify-content:center;font-size:5rem;">🗼</div>
+          <div class="prop-card-badges">
+            <span class="badge badge-luxury">Luxury</span>
+            <span class="badge badge-violet">Exclusive</span>
+          </div>
+          <div class="prop-card-actions">
+            <button class="prop-action-btn" title="Save" onclick="toggleSave(this)">🤍</button>
+          </div>
+          <div class="prop-img-overlay">
+            <a href="login.html" class="btn btn-gold btn-sm">Lock Asset</a>
+          </div>
+        </div>
+        <div class="prop-card-body">
+          <div class="prop-location">📍 Paris, 8th Arrondissement</div>
+          <div class="prop-title">Avenue Haussmann Grand Appartement</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <div class="prop-price" id="price-4">$3,100,000</div>
+            <span class="lock-badge available"><span class="lock-dot"></span>Available</span>
+          </div>
+          <div class="prop-price-sub" id="price-4-sub">USD base price</div>
+          <div class="prop-meta">
+            <div class="prop-meta-item">🛏 4 Beds</div>
+            <div class="prop-meta-item">🛁 3 Baths</div>
+            <div class="prop-meta-item">📐 280 m²</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Property 5 -->
+      <div class="prop-card">
+        <div class="prop-card-img">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a3a1a,#2d6a4f);
+            display:flex;align-items:center;justify-content:center;font-size:5rem;">🌳</div>
+          <div class="prop-card-badges">
+            <span class="badge badge-sapphire">Land</span>
+          </div>
+          <div class="prop-card-actions">
+            <button class="prop-action-btn" title="Save" onclick="toggleSave(this)">🤍</button>
+          </div>
+          <div class="prop-img-overlay">
+            <a href="login.html" class="btn btn-gold btn-sm">Lock Asset</a>
+          </div>
+        </div>
+        <div class="prop-card-body">
+          <div class="prop-location">📍 Abuja, Maitama District</div>
+          <div class="prop-title">Premium Development Land — Diplomatic Zone</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <div class="prop-price" id="price-5">$680,000</div>
+            <span class="lock-badge available"><span class="lock-dot"></span>Available</span>
+          </div>
+          <div class="prop-price-sub" id="price-5-sub">USD base price</div>
+          <div class="prop-meta">
+            <div class="prop-meta-item">📐 0.8 ha</div>
+            <div class="prop-meta-item">🏡 Freehold</div>
+            <div class="prop-meta-item">📋 C of O</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Property 6 -->
+      <div class="prop-card">
+        <div class="prop-card-img">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#3a1a1a,#8b3a3a);
+            display:flex;align-items:center;justify-content:center;font-size:5rem;">🌉</div>
+          <div class="prop-card-badges">
+            <span class="badge badge-luxury">Luxury</span>
+            <span class="badge badge-gold">New</span>
+          </div>
+          <div class="prop-card-actions">
+            <button class="prop-action-btn" title="Save" onclick="toggleSave(this)">🤍</button>
+          </div>
+          <div class="prop-img-overlay">
+            <a href="login.html" class="btn btn-gold btn-sm">Lock Asset</a>
+          </div>
+        </div>
+        <div class="prop-card-body">
+          <div class="prop-location">📍 London, Mayfair W1</div>
+          <div class="prop-title">Mount Street Georgian Townhouse</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <div class="prop-price" id="price-6">$12,400,000</div>
+            <span class="lock-badge sold"><span class="lock-dot"></span>Under Offer</span>
+          </div>
+          <div class="prop-price-sub" id="price-6-sub">USD base price</div>
+          <div class="prop-meta">
+            <div class="prop-meta-item">🛏 8 Beds</div>
+            <div class="prop-meta-item">🛁 7 Baths</div>
+            <div class="prop-meta-item">📐 860 m²</div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /grid -->
+
+    <div class="text-center mt-48 reveal">
+      <a href="login.html" class="btn btn-outline btn-lg">View Full Portfolio →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ DESTINATIONS ════════════════════════════ -->
+<section class="section" id="locations" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-ink mb-12">🌍 Global Reach</span>
+      <h2 class="display-3">Prime Real Estate Markets</h2>
+      <div class="divider"></div>
+      <p class="lead">Our portfolio spans the world's most prestigious addresses — from Mediterranean coast to West African waterfront.</p>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="location-card">
+        <div class="location-bg" style="background:linear-gradient(135deg,#0a1628,#1a3460);">🇲🇨</div>
+        <div class="location-overlay"></div>
+        <div class="location-content">
+          <div class="location-flag">🇲🇨</div>
+          <div class="location-name">Monaco</div>
+          <div class="location-count">42 listings · from $2.1M</div>
+        </div>
+        <div class="location-arrow">→</div>
+      </div>
+      <div class="location-card">
+        <div class="location-bg" style="background:linear-gradient(135deg,#0d1b2e,#1e3560);">🇬🇧</div>
+        <div class="location-overlay"></div>
+        <div class="location-content">
+          <div class="location-flag">🇬🇧</div>
+          <div class="location-name">London</div>
+          <div class="location-count">186 listings · from £850K</div>
+        </div>
+        <div class="location-arrow">→</div>
+      </div>
+      <div class="location-card">
+        <div class="location-bg" style="background:linear-gradient(135deg,#1a3a1a,#2d5a2d);">🇳🇬</div>
+        <div class="location-overlay"></div>
+        <div class="location-content">
+          <div class="location-flag">🇳🇬</div>
+          <div class="location-name">Lagos & Abuja</div>
+          <div class="location-count">314 listings · from ₦180M</div>
+        </div>
+        <div class="location-arrow">→</div>
+      </div>
+      <div class="location-card">
+        <div class="location-bg" style="background:linear-gradient(135deg,#2a1a0a,#5a3a1a);">🇦🇪</div>
+        <div class="location-overlay"></div>
+        <div class="location-content">
+          <div class="location-flag">🇦🇪</div>
+          <div class="location-name">Dubai</div>
+          <div class="location-count">228 listings · from AED 1.8M</div>
+        </div>
+        <div class="location-arrow">→</div>
+      </div>
+      <div class="location-card">
+        <div class="location-bg" style="background:linear-gradient(135deg,#1a0a2a,#3a1a5a);">🇺🇸</div>
+        <div class="location-overlay"></div>
+        <div class="location-content">
+          <div class="location-flag">🇺🇸</div>
+          <div class="location-name">New York</div>
+          <div class="location-count">97 listings · from $1.2M</div>
+        </div>
+        <div class="location-arrow">→</div>
+      </div>
+      <div class="location-card">
+        <div class="location-bg" style="background:linear-gradient(135deg,#0a2a1a,#1a5a3a);">🇫🇷</div>
+        <div class="location-overlay"></div>
+        <div class="location-content">
+          <div class="location-flag">🇫🇷</div>
+          <div class="location-name">Paris</div>
+          <div class="location-count">73 listings · from €580K</div>
+        </div>
+        <div class="location-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ PLATFORM FEATURES ═══════════════════════ -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-gold mb-12">⚙ Platform Technology</span>
+      <h2 class="display-3">Built for Global Precision</h2>
+      <div class="divider"></div>
+      <p class="lead">Institutional-grade infrastructure that handles multi-currency transactions, pessimistic locking, and sub-second asset reservation — at global scale.</p>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="feature-card">
+        <div class="feature-icon gold-bg">💱</div>
+        <h3 class="feature-title">Live Multi-Currency Pricing</h3>
+        <p class="feature-desc">Every property price is stored in USD and translated on-the-fly via Redis-cached interbank rates (120s TTL) — giving buyers accurate local currency pricing in NGN, GBP, EUR, AED, JPY, and more.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon ink-bg">🔒</div>
+        <h3 class="feature-title">Pessimistic Asset Locking</h3>
+        <p class="feature-desc">When you initiate a deposit lock, a PostgreSQL <code>SELECT FOR UPDATE</code> transaction prevents any other buyer from locking or purchasing that property simultaneously — globally atomic.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon emerald-bg">⏱</div>
+        <h3 class="feature-title">15-Minute Deposit Window</h3>
+        <p class="feature-desc">A Go background goroutine monitors all active locks. If your earnest deposit token is not verified within 15 minutes, the lock releases automatically — returning the asset to the market instantly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon violet-bg">📐</div>
+        <h3 class="feature-title">Precise Fixed-Point Metrics</h3>
+        <p class="feature-desc">All monetary values use <code>bigint</code> minor-unit arithmetic and all land measurements use arbitrary-precision decimals — eliminating float rounding errors in international transactions.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon sky-bg">🌍</div>
+        <h3 class="feature-title">Distributed PostgreSQL Sharding</h3>
+        <p class="feature-desc">Our database architecture shards properties by geographic region — ensuring low-latency reads for Monaco buyers and Lagos buyers alike, with full transactional consistency across shards.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon ruby-bg">🛡</div>
+        <h3 class="feature-title">KYC & AML Compliance</h3>
+        <p class="feature-desc">Every investor completes a multi-stage KYC workflow with identity verification, source-of-funds declaration, and sanctions screening — fully GDPR, NDPR, and FATF compliant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ HOW IT WORKS ═════════════════════════════ -->
+<section class="section" id="how-it-works" style="background:var(--bg-alt);">
+  <div class="container container-sm">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-ink mb-12">🗺 Acquisition Journey</span>
+      <h2 class="display-3">From Browse to Ownership</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-2 reveal" style="gap:56px;">
+      <div style="display:flex;flex-direction:column;gap:36px;">
+        <div style="display:flex;gap:20px;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--ink);
+            display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;
+            flex-shrink:0;font-family:var(--font-display);">1</div>
+          <div>
+            <h4 style="margin-bottom:8px;font-family:var(--font-display);">Register & Complete KYC</h4>
+            <p style="font-size:.92rem;color:var(--text-soft);">Create your investor profile and complete identity verification. The entire KYC process takes under 10 minutes.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:20px;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--ink);
+            display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;
+            flex-shrink:0;font-family:var(--font-display);">2</div>
+          <div>
+            <h4 style="margin-bottom:8px;font-family:var(--font-display);">Browse & Select a Property</h4>
+            <p style="font-size:.92rem;color:var(--text-soft);">Filter by location, type, price range, and currency. Our live pricing engine shows accurate converted values in your local currency.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:20px;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--ink);
+            display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;
+            flex-shrink:0;font-family:var(--font-display);">3</div>
+          <div>
+            <h4 style="margin-bottom:8px;font-family:var(--font-display);">Lock the Asset (15-min Window)</h4>
+            <p style="font-size:.92rem;color:var(--text-soft);">Click "Lock Asset" to atomically reserve the property. You receive a transaction ticket. No other buyer can access it while your lock is active.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:20px;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--ink);
+            display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;
+            flex-shrink:0;font-family:var(--font-display);">4</div>
+          <div>
+            <h4 style="margin-bottom:8px;font-family:var(--font-display);">Submit Deposit & Complete</h4>
+            <p style="font-size:.92rem;color:var(--text-soft);">Verify your earnest deposit token within 15 minutes. Our agent team guides you through the legal completion and title transfer process.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right" style="display:flex;align-items:center;justify-content:center;">
+        <div class="card" style="padding:36px;max-width:380px;width:100%;">
+          <div class="badge badge-gold mb-16">🔐 Live Asset Lock</div>
+          <h3 style="margin-bottom:6px;font-size:1.1rem;font-family:var(--font-display);">Transaction Ticket</h3>
+          <p style="font-size:.78rem;color:var(--text-muted);margin-bottom:22px;">Asset locked successfully</p>
+          <div style="background:var(--bg);border-radius:var(--radius-xs);padding:18px;margin-bottom:16px;border:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+              <span style="font-size:.78rem;color:var(--text-muted);">Property</span>
+              <span style="font-size:.82rem;font-weight:700;color:var(--ink);">Monaco Penthouse</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+              <span style="font-size:.78rem;color:var(--text-muted);">Base Price</span>
+              <span style="font-size:.82rem;font-weight:700;color:var(--gold-deep);">$4,750,000 USD</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+              <span style="font-size:.78rem;color:var(--text-muted);">Lock Expires</span>
+              <span style="font-size:.82rem;font-weight:700;color:var(--amber);font-family:var(--font-mono);" id="lockCountdown">14:58</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span style="font-size:.78rem;color:var(--text-muted);">Ticket ID</span>
+              <span style="font-size:.78rem;font-weight:700;color:var(--ink);font-family:var(--font-mono);">ARR-2026-MC-0847</span>
+            </div>
+          </div>
+          <div class="progress-track mb-16" style="height:6px;">
+            <div class="progress-fill" id="lockProgress" style="width:99%;"></div>
+          </div>
+          <div class="alert alert-gold" style="margin-bottom:0;font-size:.82rem;">
+            🔒 Your deposit window is open. Submit within <strong id="lockTime">15:00</strong> to secure this property.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ STATS BAND ══════════════════════════════ -->
+<div style="background:var(--ink);padding:60px 0;">
+  <div class="container">
+    <div class="grid-4 reveal">
+      <div style="text-align:center;">
+        <div style="font-size:2.8rem;font-weight:700;color:var(--gold);font-family:var(--font-display);">
+          <span data-counter="3200">0</span>+</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.5);text-transform:uppercase;
+          letter-spacing:.1em;font-weight:700;margin-top:8px;">Active Listings</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:2.8rem;font-weight:700;color:var(--gold-bright);font-family:var(--font-display);">
+          $<span data-counter="2">0</span>.4B</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.5);text-transform:uppercase;
+          letter-spacing:.1em;font-weight:700;margin-top:8px;">Portfolio Value</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:2.8rem;font-weight:700;color:var(--gold);font-family:var(--font-display);">
+          <span data-counter="28">0</span></div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.5);text-transform:uppercase;
+          letter-spacing:.1em;font-weight:700;margin-top:8px;">Countries</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:2.8rem;font-weight:700;color:var(--gold-bright);font-family:var(--font-display);">
+          <span data-counter="12">0</span></div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.5);text-transform:uppercase;
+          letter-spacing:.1em;font-weight:700;margin-top:8px;">Live Currencies</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ TESTIMONIALS ════════════════════════════ -->
+<section class="section" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-gold mb-12">⭐ Investor Stories</span>
+      <h2 class="display-3">World-Class Investors Trust Arris</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I locked a Monaco penthouse from Lagos in under 3 minutes. The NGN pricing was exact — no hidden conversion fees. Transaction ticket came instantly. Truly institutional quality."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,var(--gold-deep),var(--gold));">A</div>
+          <div>
+            <div class="testimonial-name">Adaeze Okonkwo</div>
+            <div class="testimonial-role">Property Investor · Lagos, Nigeria</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The 15-minute lock window gave me the confidence to conduct proper due diligence without fear of losing the asset. The GBP pricing was always live and accurate."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,var(--ink),var(--ink-light));">J</div>
+          <div>
+            <div class="testimonial-name">James Hartley</div>
+            <div class="testimonial-role">Portfolio Manager · London, UK</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Best real estate acquisition platform I've used. The multi-currency support and instant locking mechanism are best-in-class. Closed three Dubai properties through Arris this year."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#c9a84c,#a07830);">R</div>
+          <div>
+            <div class="testimonial-name">Rashed Al Mansoori</div>
+            <div class="testimonial-role">Real Estate Fund · Dubai, UAE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CTA ═══════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <span class="badge badge-gold mb-16">✦ Start Today</span>
+      <h2 class="display-3">Ready to Acquire Your First Property?</h2>
+      <p>Join over 8,400 global investors already using Arris to acquire, lock, and transact world-class real estate — in their local currency.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="signup.html" class="btn btn-gold btn-lg">Register as Investor</a>
+        <a href="login.html"  class="btn btn-outline-white btn-lg">Sign In</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CONTACT ══════════════════════════════════ -->
+<section class="section-sm" id="contact" style="background:var(--bg-alt);">
+  <div class="container container-sm">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-ink mb-12">📬 Enquiries</span>
+      <h2 class="display-4">Contact Our Team</h2>
+      <p>Private wealth advisory, portfolio consultation, and acquisition support — our team is available 24/7.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-body">
+        <form id="contactForm">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">First Name <span class="req">*</span></label>
+              <input type="text" name="firstName" class="form-control" placeholder="Adaeze"
+                data-validate="required" data-label="First Name"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name <span class="req">*</span></label>
+              <input type="text" name="lastName" class="form-control" placeholder="Okonkwo"
+                data-validate="required" data-label="Last Name"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email <span class="req">*</span></label>
+            <input type="email" name="email" class="form-control" placeholder="you@example.com"
+              data-validate="required|email" data-label="Email"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">I am a… <span class="req">*</span></label>
+            <select name="subject" class="form-control form-select" data-validate="required" data-label="Role">
+              <option value="">Select your role…</option>
+              <option>Private Investor</option>
+              <option>Corporate / Fund</option>
+              <option>Property Agent</option>
+              <option>Developer</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message <span class="req">*</span></label>
+            <textarea name="message" class="form-control" rows="4"
+              placeholder="Tell us about your property interests…"
+              data-validate="required" data-label="Message"></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold w-full">Send Enquiry →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FOOTER ══════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand footer-logo-wrap">
+          <div class="footer-logo">⌂</div>
+          <span class="footer-logo-name">Arris <span>Real Estate</span><small>Global Luxury Portfolio</small></span>
+        </div>
+        <p class="footer-desc">The world's most sophisticated real estate acquisition platform — combining live multi-currency pricing, atomic asset locking, and institutional-grade transaction security across 28 countries.</p>
+        <div class="footer-social">
+          <a href="#" title="LinkedIn">in</a>
+          <a href="#" title="X">𝕏</a>
+          <a href="#" title="Instagram">◉</a>
+          <a href="#" title="YouTube">▶</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Platform</div>
+        <ul class="footer-links">
+          <li><a href="#properties">Browse Listings</a></li>
+          <li><a href="#locations">Global Markets</a></li>
+          <li><a href="#features">Technology</a></li>
+          <li><a href="signup.html">Register</a></li>
+          <li><a href="dashboard.html">Investor Portal</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Markets</div>
+        <ul class="footer-links">
+          <li><a href="#">Monaco</a></li>
+          <li><a href="#">London</a></li>
+          <li><a href="#">Lagos & Abuja</a></li>
+          <li><a href="#">Dubai</a></li>
+          <li><a href="#">New York</a></li>
+          <li><a href="#">Paris</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Legal</div>
+        <ul class="footer-links">
+          <li><a href="security.html">Security & Compliance</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">AML Policy</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Arris Real Estate. All rights reserved. Global Luxury Property Platform.</span>
+      <span>🔒 ISO 27001 · GDPR · NDPR · FATF Compliant</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+// ── Navbar transparent → opaque on scroll ──────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const navbar = document.getElementById('navbar');
+  const onScroll = () => {
+    if (window.scrollY > 60) {
+      navbar.classList.remove('transparent');
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.add('transparent');
+      navbar.classList.remove('scrolled');
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Lock countdown demo
+  let secs = 898;
+  const countEl = document.getElementById('lockCountdown');
+  const progEl  = document.getElementById('lockProgress');
+  const lockEl  = document.getElementById('lockTime');
+  setInterval(() => {
+    if (secs <= 0) { secs = 899; return; }
+    secs--;
+    const m = String(Math.floor(secs / 60)).padStart(2, '0');
+    const s = String(secs % 60).padStart(2, '0');
+    const display = m + ':' + s;
+    if (countEl) countEl.textContent = display;
+    if (lockEl)  lockEl.textContent  = display;
+    if (progEl)  progEl.style.width  = ((secs / 900) * 100) + '%';
+  }, 1000);
+
+  // Currency update demo (simulates Redis TTL refresh every 120s)
+  const rates = { GBP: 0.79, EUR: 0.92, NGN: 1502, AED: 3.67, JPY: 157.4 };
+  const basePriceUSD = 4750000;
+  const updateCurrency = () => {
+    // Slight drift to simulate live rate
+    rates.GBP  += (Math.random() - 0.5) * 0.002;
+    rates.EUR  += (Math.random() - 0.5) * 0.003;
+    rates.NGN  += (Math.random() - 0.5) * 2;
+    rates.AED  += (Math.random() - 0.5) * 0.001;
+    const gbpEl = document.getElementById('ccyGBP');
+    const ngnEl = document.getElementById('ccyNGN');
+    const aedEl = document.getElementById('ccyAED');
+    const eurEl = document.getElementById('ccyEUR');
+    if (gbpEl) gbpEl.textContent = '£' + (basePriceUSD * rates.GBP).toLocaleString('en-GB', {maximumFractionDigits:0});
+    if (ngnEl) ngnEl.textContent = '₦' + ((basePriceUSD * rates.NGN) / 1e9).toFixed(2) + 'B';
+    if (aedEl) aedEl.textContent = 'AED ' + (basePriceUSD * rates.AED / 1e6).toFixed(2) + 'M';
+    if (eurEl) eurEl.textContent = '€' + (basePriceUSD * rates.EUR).toLocaleString('de-DE', {maximumFractionDigits:0});
+  };
+  setInterval(updateCurrency, 8000);
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // Contact form
+  const form = document.getElementById('contactForm');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const result = FormValidator.validate(form);
+    if (!result.isValid) { FormValidator.showErrors(form, result.errors); return; }
+    const fd  = new FormData(form);
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Sending…'; btn.disabled = true;
+    try {
+      await ContactService.send({
+        firstName: fd.get('firstName'), lastName: fd.get('lastName'),
+        email: fd.get('email'), subject: fd.get('subject'), message: fd.get('message')
+      });
+      window._toast.show('Enquiry submitted. Our team will contact you within 24 hours.', 'success');
+      form.reset();
+    } catch (err) {
+      window._toast.show('Could not send enquiry. Please try again.', 'error');
+    } finally {
+      btn.textContent = 'Send Enquiry →'; btn.disabled = false;
+    }
+  });
+});
+
+function searchProperties() {
+  const loc = document.getElementById('searchLocation').value.trim();
+  if (loc) window._toast.show('Searching for properties in ' + loc + '…', 'info');
+  else window._toast.show('Sign in to access the full property search.', 'info');
+}
+
+function toggleSave(btn) {
+  const saved = btn.textContent === '❤️';
+  btn.textContent = saved ? '🤍' : '❤️';
+  window._toast.show(saved ? 'Removed from saved properties.' : 'Property saved to your watchlist.', saved ? 'info' : 'success');
+}
+</script>
+</body>
+</html>

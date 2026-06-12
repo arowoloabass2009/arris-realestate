@@ -1,0 +1,42 @@
+/* ============================================================
+   ARRIS REAL ESTATE — Security & Compliance Page
+   ============================================================ */
+
+.security-root{min-height:100vh;background:var(--bg);padding-top:var(--navbar-h);}
+
+.security-header{background:linear-gradient(135deg,var(--ink) 0%,var(--ink-light) 100%);
+  padding:60px 0;text-align:center;position:relative;overflow:hidden;}
+.security-header::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 25% 55%,rgba(201,168,76,.1) 0%,transparent 50%);
+  pointer-events:none;}
+.security-header h1{color:#fff;margin-bottom:12px;}
+.security-header .lead{color:rgba(255,255,255,.65);}
+.security-header .badge{margin-bottom:16px;}
+
+.compliance-badge{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-sm);padding:18px 24px;
+  margin-bottom:16px;transition:var(--transition);}
+.compliance-badge:hover{background:rgba(255,255,255,.1);}
+.compliance-badge-icon{width:48px;height:48px;border-radius:10px;
+  background:rgba(201,168,76,.18);display:flex;align-items:center;
+  justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.compliance-badge-text strong{display:block;font-size:.9rem;color:#fff;font-weight:700;}
+.compliance-badge-text span{font-size:.78rem;color:rgba(255,255,255,.5);}
+
+.security-card{background:var(--surface);border-radius:var(--radius-sm);
+  border:1px solid var(--border-light);box-shadow:var(--shadow-sm);padding:32px;
+  transition:var(--transition);}
+.security-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);}
+.security-card-icon{width:54px;height:54px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:18px;}
+.security-card-icon.gold{background:rgba(201,168,76,.14);}
+.security-card-icon.emerald{background:rgba(16,185,129,.12);}
+.security-card-icon.ink{background:rgba(7,17,31,.08);}
+.security-card-icon.sapphire{background:rgba(59,130,246,.12);}
+.security-card h3{font-size:1.02rem;font-weight:700;color:var(--ink);
+  margin-bottom:10px;font-family:var(--font-display);}
+.security-card p{font-size:.9rem;color:var(--text-soft);line-height:1.75;}
+
+@media(max-width:768px){
+  .security-header{padding:40px 0;}
+}
